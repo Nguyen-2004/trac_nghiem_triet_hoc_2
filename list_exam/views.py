@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, render
 from django.http import HttpResponseRedirect
 
 def list_exam(request):
+    request.session['score'] = 0
     exams = Exam.objects.all()
     return render(request, 'list_exam/list_exam.html', {'exams': exams})
 
@@ -39,7 +40,8 @@ def start_exam(request, exam_id):
                 'selected_id': selected_id,
                 'correct_id': correct_id,
                 'is_correct': is_correct,
-                'has_next_question': (q_index + 1 < total_questions)
+                'has_next_question': (q_index + 1 < total_questions),
+                'score': request.session.get('score', 0)
             })
         else:
             error_message = 'Bạn cần chọn một đáp án trước khi tiếp tục.'

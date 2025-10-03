@@ -71,25 +71,6 @@
                 </label>
             {% endif %}
         {% endfor %}
-
-{#        {% if selected_id %}#}
-{#            {% if is_correct %}#}
-{#                <p style="color:green; font-weight:bold;">Chọn đúng!</p>#}
-{#            {% else %}#}
-{#                <p style="color:red; font-weight:bold;">Chọn sai!</p>#}
-{#            {% endif %}#}
-{##}
-{#            {% if has_next_question %}#}
-{#                <a href="?q={{ q_index_plus_1 }}">#}
-{#                    <button type="button">Câu tiếp theo</button>#}
-{#                </a>#}
-{#            {% else %}#}
-{#                <p>Bạn đã hoàn thành bài thi.</p>#}
-{#            {% endif %}#}
-{#        {% else %}#}
-{#            <input type="hidden" name="q_index" value="{{ q_index }}">#}
-{#            <button type="submit" style="margin-top: 45px ">Nộp câu trả lời</button>#}
-{#        {% endif %}#}
     
         <div class="button-wrapper">
             {% if selected_id %}
@@ -99,6 +80,9 @@
                     </a>
                 {% else %}
                     <p>Bạn đã hoàn thành bài thi.</p>
+                    <p style="font-weight:bold; color:green;">
+                        Kết quả: {{ score }} / {{ total_questions }}
+                    </p>
                 {% endif %}
             {% else %}
                 <input type="hidden" name="q_index" value="{{ q_index }}">
