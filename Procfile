@@ -1,0 +1,1 @@
+web: gunicorn python_trac_nghiem_triet_hoc2.wsgi
